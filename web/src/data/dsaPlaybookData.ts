@@ -1,0 +1,128 @@
+import type { DsaProblem } from './types';
+
+export const DSA_PATTERNS = [
+  'Arrays & Hashing',
+  'Two Pointers & Sliding Window',
+  'Stack & Queue',
+  'Linked List & Binary Search',
+  'Trees & BST',
+  'Heaps & Intervals',
+  'Graphs',
+  'Backtracking',
+  'DP, Greedy & Tries',
+] as const;
+
+export const DSA_PROBLEMS: DsaProblem[] = [
+  // Pattern 1: Arrays & Hashing (Week 1)
+  { id: 'dsa-1', number: 1, title: 'Two Sum', pattern: 'Arrays & Hashing', week: 1, difficulty: 'Easy', targetMinutes: 10, keyConcept: 'Complement hash map' },
+  { id: 'dsa-2', number: 2, title: 'Valid Anagram', pattern: 'Arrays & Hashing', week: 1, difficulty: 'Easy', targetMinutes: 10, keyConcept: 'Fixed frequency array' },
+  { id: 'dsa-3', number: 3, title: 'Group Anagrams', pattern: 'Arrays & Hashing', week: 1, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Canonical char-count key' },
+  { id: 'dsa-4', number: 4, title: 'Top K Frequent Elements', pattern: 'Arrays & Hashing', week: 1, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Bucket sort O(n) vs Heap' },
+  { id: 'dsa-5', number: 5, title: 'Product of Array Except Self', pattern: 'Arrays & Hashing', week: 1, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Prefix & suffix products O(1) extra space' },
+  { id: 'dsa-6', number: 6, title: 'Longest Consecutive Sequence', pattern: 'Arrays & Hashing', week: 1, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'HashSet sequence-start check' },
+  { id: 'dsa-7', number: 7, title: 'Subarray Sum Equals K', pattern: 'Arrays & Hashing', week: 1, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Prefix sum + frequency map' },
+  { id: 'dsa-8', number: 8, title: 'Valid Sudoku', pattern: 'Arrays & Hashing', week: 1, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Row, col, and 3x3 box hash sets' },
+
+  // Pattern 2: Two Pointers & Sliding Window (Week 2)
+  { id: 'dsa-9', number: 9, title: 'Valid Palindrome', pattern: 'Two Pointers & Sliding Window', week: 2, difficulty: 'Easy', targetMinutes: 10, keyConcept: 'Inward two-pointer scan' },
+  { id: 'dsa-10', number: 10, title: 'Two Sum II (Input Array Is Sorted)', pattern: 'Two Pointers & Sliding Window', week: 2, difficulty: 'Medium', targetMinutes: 12, keyConcept: 'Monotonic pointer squeeze' },
+  { id: 'dsa-11', number: 11, title: '3Sum', pattern: 'Two Pointers & Sliding Window', week: 2, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Sort + deduplication + two pointers' },
+  { id: 'dsa-12', number: 12, title: 'Container With Most Water', pattern: 'Two Pointers & Sliding Window', week: 2, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Greedy shorter-wall advance' },
+  { id: 'dsa-13', number: 13, title: 'Trapping Rain Water', pattern: 'Two Pointers & Sliding Window', week: 2, difficulty: 'Hard', targetMinutes: 25, keyConcept: 'LeftMax / RightMax two pointers' },
+  { id: 'dsa-14', number: 14, title: 'Best Time to Buy and Sell Stock', pattern: 'Two Pointers & Sliding Window', week: 2, difficulty: 'Easy', targetMinutes: 10, keyConcept: 'Running minimum prefix' },
+  { id: 'dsa-15', number: 15, title: 'Longest Substring Without Repeating Characters', pattern: 'Two Pointers & Sliding Window', week: 2, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Sliding window + last-seen index' },
+  { id: 'dsa-16', number: 16, title: 'Longest Repeating Character Replacement', pattern: 'Two Pointers & Sliding Window', week: 2, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Window invariant len - maxFreq <= k' },
+  { id: 'dsa-17', number: 17, title: 'Minimum Window Substring', pattern: 'Two Pointers & Sliding Window', week: 2, difficulty: 'Hard', targetMinutes: 25, keyConcept: 'Contractible window + have/need counters' },
+
+  // Pattern 3: Stack & Queue (Week 3)
+  { id: 'dsa-18', number: 18, title: 'Valid Parentheses', pattern: 'Stack & Queue', week: 3, difficulty: 'Easy', targetMinutes: 10, keyConcept: 'Matching delimiter stack' },
+  { id: 'dsa-19', number: 19, title: 'Min Stack', pattern: 'Stack & Queue', week: 3, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Running min state per stack frame' },
+  { id: 'dsa-20', number: 20, title: 'Evaluate Reverse Polish Notation', pattern: 'Stack & Queue', week: 3, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Postfix operand stack' },
+  { id: 'dsa-21', number: 21, title: 'Daily Temperatures', pattern: 'Stack & Queue', week: 3, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Monotonic decreasing stack' },
+  { id: 'dsa-22', number: 22, title: 'Car Fleet', pattern: 'Stack & Queue', week: 3, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Sort by position + arrival time stack' },
+  { id: 'dsa-23', number: 23, title: 'Largest Rectangle in Histogram', pattern: 'Stack & Queue', week: 3, difficulty: 'Hard', targetMinutes: 25, keyConcept: 'Monotonic increasing stack span' },
+  { id: 'dsa-24', number: 24, title: 'Implement Queue using Stacks', pattern: 'Stack & Queue', week: 3, difficulty: 'Easy', targetMinutes: 12, keyConcept: 'Amortized O(1) lazy transfer' },
+  { id: 'dsa-25', number: 25, title: 'Sliding Window Maximum', pattern: 'Stack & Queue', week: 3, difficulty: 'Hard', targetMinutes: 25, keyConcept: 'Monotonic decreasing deque' },
+
+  // Pattern 4: Linked List & Binary Search (Week 4)
+  { id: 'dsa-26', number: 26, title: 'Reverse Linked List', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Easy', targetMinutes: 10, keyConcept: 'Iterative prev/curr pointer reversal' },
+  { id: 'dsa-27', number: 27, title: 'Merge Two Sorted Lists', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Easy', targetMinutes: 12, keyConcept: 'Dummy head pointer splice' },
+  { id: 'dsa-28', number: 28, title: 'Linked List Cycle', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Easy', targetMinutes: 10, keyConcept: 'Floyd slow/fast cycle detection' },
+  { id: 'dsa-29', number: 29, title: 'Reorder List', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Midpoint + reverse half + interleave' },
+  { id: 'dsa-30', number: 30, title: 'Remove Nth Node From End of List', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Two pointers spaced by n' },
+  { id: 'dsa-31', number: 31, title: 'Copy List with Random Pointer', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Old-to-new node map or interweave' },
+  { id: 'dsa-32', number: 32, title: 'LRU Cache', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Medium', targetMinutes: 25, keyConcept: 'Doubly linked list + HashMap O(1)' },
+  { id: 'dsa-33', number: 33, title: 'Binary Search', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Easy', targetMinutes: 10, keyConcept: 'Inclusive/exclusive loop invariants' },
+  { id: 'dsa-34', number: 34, title: 'Search in Rotated Sorted Array', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Identify sorted half per step' },
+  { id: 'dsa-35', number: 35, title: 'Find Minimum in Rotated Sorted Array', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Compare mid against right bound' },
+  { id: 'dsa-36', number: 36, title: 'Koko Eating Bananas', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Binary search on monotonic answer space' },
+  { id: 'dsa-37', number: 37, title: 'Time Based Key-Value Store', pattern: 'Linked List & Binary Search', week: 4, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Upper-bound timestamp binary search' },
+
+  // Pattern 5: Trees & BST (Week 5)
+  { id: 'dsa-38', number: 38, title: 'Invert Binary Tree', pattern: 'Trees & BST', week: 5, difficulty: 'Easy', targetMinutes: 10, keyConcept: 'Recursive DFS child swap' },
+  { id: 'dsa-39', number: 39, title: 'Maximum Depth of Binary Tree', pattern: 'Trees & BST', week: 5, difficulty: 'Easy', targetMinutes: 10, keyConcept: 'Bottom-up height recurrence' },
+  { id: 'dsa-40', number: 40, title: 'Same Tree', pattern: 'Trees & BST', week: 5, difficulty: 'Easy', targetMinutes: 10, keyConcept: 'Synchronized structural DFS' },
+  { id: 'dsa-41', number: 41, title: 'Subtree of Another Tree', pattern: 'Trees & BST', week: 5, difficulty: 'Easy', targetMinutes: 15, keyConcept: 'Root match + sameTree helper' },
+  { id: 'dsa-42', number: 42, title: 'Binary Tree Level Order Traversal', pattern: 'Trees & BST', week: 5, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Queue BFS batched by level size' },
+  { id: 'dsa-43', number: 43, title: 'Binary Tree Right Side View', pattern: 'Trees & BST', week: 5, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Last node of each BFS level' },
+  { id: 'dsa-44', number: 44, title: 'Validate Binary Search Tree', pattern: 'Trees & BST', week: 5, difficulty: 'Medium', targetMinutes: 18, keyConcept: 'Min/Max bound propagation' },
+  { id: 'dsa-45', number: 45, title: 'Lowest Common Ancestor of a BST', pattern: 'Trees & BST', week: 5, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'First split point between p and q' },
+  { id: 'dsa-46', number: 46, title: 'Kth Smallest Element in a BST', pattern: 'Trees & BST', week: 5, difficulty: 'Medium', targetMinutes: 18, keyConcept: 'Iterative inorder stack early exit' },
+  { id: 'dsa-47', number: 47, title: 'Construct Binary Tree from Preorder & Inorder', pattern: 'Trees & BST', week: 5, difficulty: 'Medium', targetMinutes: 22, keyConcept: 'Root index lookup map + subranges' },
+  { id: 'dsa-48', number: 48, title: 'Binary Tree Maximum Path Sum', pattern: 'Trees & BST', week: 5, difficulty: 'Hard', targetMinutes: 25, keyConcept: 'Global split sum vs upward gain' },
+  { id: 'dsa-49', number: 49, title: 'Serialize and Deserialize Binary Tree', pattern: 'Trees & BST', week: 5, difficulty: 'Hard', targetMinutes: 25, keyConcept: 'Preorder traversal with null sentinel' },
+
+  // Pattern 6: Heaps & Intervals (Week 6)
+  { id: 'dsa-50', number: 50, title: 'Kth Largest Element in a Stream', pattern: 'Heaps & Intervals', week: 6, difficulty: 'Easy', targetMinutes: 15, keyConcept: 'Min-heap bounded to size k' },
+  { id: 'dsa-51', number: 51, title: 'Last Stone Weight', pattern: 'Heaps & Intervals', week: 6, difficulty: 'Easy', targetMinutes: 12, keyConcept: 'Max-heap simulation' },
+  { id: 'dsa-52', number: 52, title: 'K Closest Points to Origin', pattern: 'Heaps & Intervals', week: 6, difficulty: 'Medium', targetMinutes: 18, keyConcept: 'Max-heap of size k or Quickselect' },
+  { id: 'dsa-53', number: 53, title: 'Kth Largest Element in an Array', pattern: 'Heaps & Intervals', week: 6, difficulty: 'Medium', targetMinutes: 18, keyConcept: 'Min-heap size k / Quickselect' },
+  { id: 'dsa-54', number: 54, title: 'Task Scheduler', pattern: 'Heaps & Intervals', week: 6, difficulty: 'Medium', targetMinutes: 22, keyConcept: 'Max-heap + cooldown queue' },
+  { id: 'dsa-55', number: 55, title: 'Find Median from Data Stream', pattern: 'Heaps & Intervals', week: 6, difficulty: 'Hard', targetMinutes: 25, keyConcept: 'Balanced low max-heap & high min-heap' },
+  { id: 'dsa-56', number: 56, title: 'Merge Intervals', pattern: 'Heaps & Intervals', week: 6, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Sort by start + overlap merge' },
+  { id: 'dsa-57', number: 57, title: 'Insert Interval', pattern: 'Heaps & Intervals', week: 6, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Three-phase non-overlapping scan' },
+  { id: 'dsa-58', number: 58, title: 'Non-overlapping Intervals', pattern: 'Heaps & Intervals', week: 6, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Greedy sort by earliest end time' },
+  { id: 'dsa-59', number: 59, title: 'Meeting Rooms II', pattern: 'Heaps & Intervals', week: 6, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Min-heap of end times / sweep line' },
+
+  // Pattern 7: Graphs (Week 7)
+  { id: 'dsa-60', number: 60, title: 'Number of Islands', pattern: 'Graphs', week: 7, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Grid DFS/BFS flood fill' },
+  { id: 'dsa-61', number: 61, title: 'Clone Graph', pattern: 'Graphs', week: 7, difficulty: 'Medium', targetMinutes: 18, keyConcept: 'DFS + old-to-clone map' },
+  { id: 'dsa-62', number: 62, title: 'Max Area of Island', pattern: 'Graphs', week: 7, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Grid DFS component size' },
+  { id: 'dsa-63', number: 63, title: 'Pacific Atlantic Water Flow', pattern: 'Graphs', week: 7, difficulty: 'Medium', targetMinutes: 22, keyConcept: 'Multi-source reverse DFS from borders' },
+  { id: 'dsa-64', number: 64, title: 'Rotting Oranges', pattern: 'Graphs', week: 7, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Multi-source level-order BFS' },
+  { id: 'dsa-65', number: 65, title: 'Course Schedule', pattern: 'Graphs', week: 7, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Directed cycle detection (3-state DFS)' },
+  { id: 'dsa-66', number: 66, title: 'Course Schedule II', pattern: 'Graphs', week: 7, difficulty: 'Medium', targetMinutes: 22, keyConcept: 'Kahn’s in-degree topological sort' },
+  { id: 'dsa-67', number: 67, title: 'Redundant Connection', pattern: 'Graphs', week: 7, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Union-Find with path compression' },
+  { id: 'dsa-68', number: 68, title: 'Network Delay Time', pattern: 'Graphs', week: 7, difficulty: 'Medium', targetMinutes: 22, keyConcept: 'Dijkstra min-heap shortest path' },
+  { id: 'dsa-69', number: 69, title: 'Word Ladder', pattern: 'Graphs', week: 7, difficulty: 'Hard', targetMinutes: 25, keyConcept: 'Unweighted shortest path BFS' },
+
+  // Pattern 8: Backtracking (Week 8)
+  { id: 'dsa-70', number: 70, title: 'Subsets', pattern: 'Backtracking', week: 8, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Include/exclude decision tree' },
+  { id: 'dsa-71', number: 71, title: 'Combination Sum', pattern: 'Backtracking', week: 8, difficulty: 'Medium', targetMinutes: 18, keyConcept: 'Unbounded index choice recursion' },
+  { id: 'dsa-72', number: 72, title: 'Permutations', pattern: 'Backtracking', week: 8, difficulty: 'Medium', targetMinutes: 18, keyConcept: 'Used-set / in-place swap recursion' },
+  { id: 'dsa-73', number: 73, title: 'Subsets II', pattern: 'Backtracking', week: 8, difficulty: 'Medium', targetMinutes: 18, keyConcept: 'Sort + skip same-level duplicates' },
+  { id: 'dsa-74', number: 74, title: 'Word Search', pattern: 'Backtracking', week: 8, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Grid DFS with visited state restore' },
+  { id: 'dsa-75', number: 75, title: 'Palindrome Partitioning', pattern: 'Backtracking', week: 8, difficulty: 'Medium', targetMinutes: 22, keyConcept: 'Prefix palindrome cut recursion' },
+  { id: 'dsa-76', number: 76, title: 'Letter Combinations of a Phone Number', pattern: 'Backtracking', week: 8, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Digit-map branching' },
+  { id: 'dsa-77', number: 77, title: 'N-Queens', pattern: 'Backtracking', week: 8, difficulty: 'Hard', targetMinutes: 25, keyConcept: 'Col, posDiag & negDiag conflict sets' },
+
+  // Pattern 9: DP, Greedy & Tries (Weeks 9-10)
+  { id: 'dsa-78', number: 78, title: 'Climbing Stairs', pattern: 'DP, Greedy & Tries', week: 9, difficulty: 'Easy', targetMinutes: 10, keyConcept: '1D Fibonacci DP state' },
+  { id: 'dsa-79', number: 79, title: 'House Robber', pattern: 'DP, Greedy & Tries', week: 9, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Take/skip recurrence O(1) space' },
+  { id: 'dsa-80', number: 80, title: 'House Robber II', pattern: 'DP, Greedy & Tries', week: 9, difficulty: 'Medium', targetMinutes: 18, keyConcept: 'Circular array split [0..n-2] vs [1..n-1]' },
+  { id: 'dsa-81', number: 81, title: 'Coin Change', pattern: 'DP, Greedy & Tries', week: 9, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Unbounded knapsack min coins' },
+  { id: 'dsa-82', number: 82, title: 'Maximum Product Subarray', pattern: 'DP, Greedy & Tries', week: 9, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Track both curMax and curMin' },
+  { id: 'dsa-83', number: 83, title: 'Longest Increasing Subsequence', pattern: 'DP, Greedy & Tries', week: 9, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'O(n^2) DP & O(n log n) tails binary search' },
+  { id: 'dsa-84', number: 84, title: 'Word Break', pattern: 'DP, Greedy & Tries', week: 9, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Prefix DP + dictionary lookup' },
+  { id: 'dsa-85', number: 85, title: 'Partition Equal Subset Sum', pattern: 'DP, Greedy & Tries', week: 9, difficulty: 'Medium', targetMinutes: 20, keyConcept: '0/1 knapsack boolean subset sum' },
+  { id: 'dsa-86', number: 86, title: 'Jump Game', pattern: 'DP, Greedy & Tries', week: 9, difficulty: 'Medium', targetMinutes: 15, keyConcept: 'Greedy max-reachable index' },
+  { id: 'dsa-87', number: 87, title: 'Gas Station', pattern: 'DP, Greedy & Tries', week: 9, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Greedy start reset on negative tank' },
+  { id: 'dsa-88', number: 88, title: 'Unique Paths', pattern: 'DP, Greedy & Tries', week: 10, difficulty: 'Medium', targetMinutes: 15, keyConcept: '2D grid transition dp[r][c]' },
+  { id: 'dsa-89', number: 89, title: 'Longest Common Subsequence', pattern: 'DP, Greedy & Tries', week: 10, difficulty: 'Medium', targetMinutes: 20, keyConcept: '2D string match/skip DP' },
+  { id: 'dsa-90', number: 90, title: 'Edit Distance', pattern: 'DP, Greedy & Tries', week: 10, difficulty: 'Medium', targetMinutes: 25, keyConcept: 'Insert/Delete/Replace 2D DP' },
+  { id: 'dsa-91', number: 91, title: 'Coin Change II', pattern: 'DP, Greedy & Tries', week: 10, difficulty: 'Medium', targetMinutes: 20, keyConcept: 'Outer coin loop for combinations' },
+  { id: 'dsa-92', number: 92, title: 'Target Sum', pattern: 'DP, Greedy & Tries', week: 10, difficulty: 'Medium', targetMinutes: 22, keyConcept: 'Memoized (idx, sum) or subset diff' },
+  { id: 'dsa-93', number: 93, title: 'Best Time to Buy & Sell Stock with Cooldown', pattern: 'DP, Greedy & Tries', week: 10, difficulty: 'Medium', targetMinutes: 22, keyConcept: 'State machine DP (hold/sold/rest)' },
+  { id: 'dsa-94', number: 94, title: 'Implement Trie (Prefix Tree)', pattern: 'DP, Greedy & Tries', week: 10, difficulty: 'Medium', targetMinutes: 18, keyConcept: 'Children map + terminal flag' },
+  { id: 'dsa-95', number: 95, title: 'Word Search II', pattern: 'DP, Greedy & Tries', week: 10, difficulty: 'Hard', targetMinutes: 25, keyConcept: 'Trie + Grid DFS with branch pruning' },
+];

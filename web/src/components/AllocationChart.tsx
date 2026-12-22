@@ -54,7 +54,7 @@ export function AllocationChart({
         </div>
       </div>
 
-      <div className="overflow-x-auto touch-pan-x [-webkit-overflow-scrolling:touch] -mx-1 px-1 pb-1">
+      <div className="overflow-x-auto [-webkit-overflow-scrolling:touch] -mx-1 px-1 pb-1">
         <svg
           viewBox={`0 0 ${totalWidth} ${chartHeight + 48}`}
           className="w-full min-w-[600px] sm:min-w-[620px] h-[250px] sm:h-[270px] select-none"

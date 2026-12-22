@@ -97,7 +97,7 @@ export function AIView({
       </div>
 
       {/* Week Filter Pills */}
-      <div className="flex flex-nowrap overflow-x-auto touch-pan-x [-webkit-overflow-scrolling:touch] pb-1.5 -mx-1 px-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:pb-0 md:mx-0 md:px-0 items-center gap-1.5">
+      <div className="flex flex-nowrap overflow-x-auto [-webkit-overflow-scrolling:touch] pb-1.5 -mx-1 px-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:pb-0 md:mx-0 md:px-0 items-center gap-1.5">
         <button
           onClick={() => setSelectedWeek('all')}
           className="shrink-0 snap-start min-h-[40px] md:min-h-0 md:h-9 px-3 rounded-[8px] border text-[12px] font-medium transition-[background-color,border-color,color,transform] ease-unslop duration-150 active:scale-[0.98]"
@@ -174,7 +174,7 @@ export function AIView({
                 </span>
               </div>
 
-              <div className="overflow-x-auto touch-pan-x [-webkit-overflow-scrolling:touch]">
+              <div className="overflow-x-auto [-webkit-overflow-scrolling:touch]">
                 <table className="w-full min-w-[580px] text-left border-collapse">
                   <thead>
                     <tr

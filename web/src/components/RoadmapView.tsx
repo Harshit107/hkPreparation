@@ -40,7 +40,7 @@ export function RoadmapView({
 
   return (
     <div className="space-y-5 sm:space-y-6 animate-enter">
-      <div className="flex flex-nowrap overflow-x-auto touch-pan-x [-webkit-overflow-scrolling:touch] pb-1.5 -mx-1 px-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:pb-0 md:mx-0 md:px-0 items-center gap-1.5">
+      <div className="flex flex-nowrap overflow-x-auto [-webkit-overflow-scrolling:touch] pb-1.5 -mx-1 px-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:pb-0 md:mx-0 md:px-0 items-center gap-1.5">
         {WEEKS_DATA.map((w) => {
           const selected = w.week === week.week;
           const doneCount = w.dailySchedule.filter((d) => completedDays[d.id]).length;

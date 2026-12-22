@@ -129,7 +129,7 @@ export function App() {
   const aiDaysDone = ALL_AI_DAYS.filter((d) => state.completedAiDays[d.id]).length;
 
   const renderSidebarContent = () => (
-    <div className="flex flex-col h-full p-4">
+    <div className="flex flex-col min-h-full p-4">
       {/* Brand Wordmark (Flat, quiet mark) */}
       <div className="flex items-center justify-between px-2 h-9">
         <button
@@ -233,14 +233,8 @@ export function App() {
         {/* Sub-navigation: JS Fundamentals */}
         <div>
           <button
-            onClick={() => {
-              if (section === 'js-fundamentals') {
-                setJsNavExpanded((prev) => !prev);
-              } else {
-                handleNavigate('js-fundamentals');
-              }
-            }}
-            className="w-full h-9 px-2.5 rounded-[8px] flex items-center justify-between text-[14px] transition-colors ease-unslop duration-150"
+            onClick={() => handleNavigate('js-fundamentals')}
+            className="w-full min-h-[42px] lg:min-h-0 lg:h-9 px-2.5 rounded-[8px] flex items-center justify-between text-[14px] transition-colors ease-unslop duration-150"
             style={{
               backgroundColor: section === 'js-fundamentals' ? 'var(--bg-raised)' : 'transparent',
               color: section === 'js-fundamentals' ? 'var(--text-primary)' : 'var(--text-secondary)',
@@ -261,17 +255,25 @@ export function App() {
               <span className="font-mono text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
                 {JS_TOPICS.length}
               </span>
-              {jsNavExpanded ? (
-                <ChevronDown size={13} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
-              ) : (
-                <ChevronRight size={13} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
-              )}
+              <span
+                className="hidden lg:inline-flex items-center justify-center p-0.5 rounded hover:bg-[var(--bg-card)]"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setJsNavExpanded((prev) => !prev);
+                }}
+              >
+                {jsNavExpanded ? (
+                  <ChevronDown size={13} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
+                ) : (
+                  <ChevronRight size={13} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
+                )}
+              </span>
             </span>
           </button>
 
           {jsNavExpanded && (
             <div
-              className="mt-1 ml-4 pl-2.5 border-l space-y-0.5 max-h-[240px] overflow-y-auto"
+              className="hidden lg:block mt-1 ml-4 pl-2.5 border-l space-y-0.5"
               style={{ borderColor: 'var(--border-hairline)' }}
             >
               {JS_TOPICS.map((topic) => {
@@ -400,7 +402,7 @@ export function App() {
     <div className="min-h-screen flex" style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}>
       {/* Desktop Sidebar (260px) */}
       <aside
-        className="hidden lg:block w-[260px] shrink-0 border-r sticky top-0 h-screen"
+        className="hidden lg:block w-[260px] shrink-0 border-r sticky top-0 h-screen overflow-y-auto overscroll-contain"
         style={{
           backgroundColor: 'var(--bg-sidebar)',
           borderColor: 'var(--border-hairline)',
@@ -417,7 +419,7 @@ export function App() {
           onClick={() => setMobileNavOpen(false)}
         >
           <aside
-            className="w-[260px] h-full border-r"
+            className="w-[272px] max-w-[85vw] h-full border-r overflow-y-auto overscroll-contain pb-safe"
             style={{
               backgroundColor: 'var(--bg-sidebar)',
               borderColor: 'var(--border-hairline)',

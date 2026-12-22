@@ -276,7 +276,7 @@ export function OverviewView({
             25% Theory · 35% Capstone · 30% Practice · 10% Gate
           </div>
         </div>
-        <div className="overflow-x-auto touch-pan-x [-webkit-overflow-scrolling:touch]">
+        <div className="overflow-x-auto [-webkit-overflow-scrolling:touch]">
           <table className="w-full min-w-[600px] text-left border-collapse">
             <thead>
               <tr className="border-b text-[12px]" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>
@@ -324,7 +324,7 @@ export function OverviewView({
             L1 Aware · L2 Tutorial fluent · L3 Production fluent · L4 Deep internals &amp; trade-off defense
           </p>
         </div>
-        <div className="overflow-x-auto touch-pan-x [-webkit-overflow-scrolling:touch]">
+        <div className="overflow-x-auto [-webkit-overflow-scrolling:touch]">
           <table className="w-full min-w-[680px] text-left border-collapse">
             <thead>
               <tr className="border-b text-[12px]" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}>

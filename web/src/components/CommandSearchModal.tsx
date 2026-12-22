@@ -97,7 +97,7 @@ export function CommandSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[6vh] sm:pt-[12vh] px-3 sm:px-4"
       style={{ backgroundColor: 'rgba(0, 0, 0, 0.55)' }}
       onClick={() => {
         setQuery('');
@@ -116,14 +116,14 @@ export function CommandSearchModal({
         aria-modal="true"
         aria-label="Quick search"
       >
-        <div className="flex items-center gap-3 px-4 h-12 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
-          <Search size={16} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
+        <div className="flex items-center gap-2.5 px-3.5 sm:px-4 h-13 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+          <Search size={17} strokeWidth={1.5} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search weeks, DSA problems, LLD, HLD, VaultFlow"
-            className="flex-1 bg-transparent text-[14px] outline-none"
+            placeholder="Search weeks, JS, DSA, LLD, HLD..."
+            className="flex-1 bg-transparent text-[16px] sm:text-[14px] outline-none min-w-0"
             style={{ color: 'var(--text-primary)' }}
           />
           <button
@@ -131,15 +131,15 @@ export function CommandSearchModal({
               setQuery('');
               onClose();
             }}
-            className="p-1 rounded-[6px]"
+            className="h-9 w-9 flex items-center justify-center rounded-[8px] active:scale-[0.95] transition-transform duration-150"
             style={{ color: 'var(--text-muted)' }}
             aria-label="Close search"
           >
-            <X size={16} strokeWidth={1.5} />
+            <X size={18} strokeWidth={1.5} />
           </button>
         </div>
 
-        <div className="max-h-[380px] overflow-y-auto p-2">
+        <div className="max-h-[60vh] sm:max-h-[380px] overflow-y-auto p-2 overscroll-contain">
           {filtered.length === 0 ? (
             <div className="py-10 text-center text-[13px]" style={{ color: 'var(--text-muted)' }}>
               No matching weeks, problems, or systems

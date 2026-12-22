@@ -50,6 +50,26 @@ const NAV_PRACTICE: { id: NavSection; label: string; icon: typeof Code2 }[] = [
   { id: 'people', label: 'People', icon: Users },
 ];
 
+const SECTION_TITLES: Record<NavSection, string> = {
+  overview: 'Overview',
+  roadmap: '12-week roadmap',
+  capstone: 'VaultFlow capstone',
+  ai: 'AI Engineering + MCP',
+  'js-fundamentals': 'JS Fundamentals',
+  dsa: 'DSA playbook',
+  design: 'LLD, HLD & UI drills',
+  strategy: 'Gates & job strategy',
+  people: 'People',
+};
+
+const MOBILE_TABS: { id: NavSection | 'more'; label: string; icon: typeof LayoutDashboard }[] = [
+  { id: 'overview', label: 'Home', icon: LayoutDashboard },
+  { id: 'roadmap', label: 'Roadmap', icon: CalendarDays },
+  { id: 'js-fundamentals', label: 'JS', icon: BookOpen },
+  { id: 'ai', label: 'AI', icon: Brain },
+  { id: 'more', label: 'More', icon: Menu },
+];
+
 export function App() {
   const { signOut } = useAuth();
   const {
@@ -128,11 +148,11 @@ export function App() {
 
         <button
           onClick={() => setMobileNavOpen(false)}
-          className="lg:hidden p-1 rounded-[6px]"
+          className="lg:hidden h-10 w-10 rounded-[8px] flex items-center justify-center active:scale-[0.96] transition-transform duration-150"
           style={{ color: 'var(--text-muted)' }}
           aria-label="Close navigation"
         >
-          <X size={16} strokeWidth={1.5} />
+          <X size={18} strokeWidth={1.5} />
         </button>
       </div>
 
@@ -411,18 +431,18 @@ export function App() {
 
       {/* Main Content Shell */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top Bar (56px) */}
+        {/* Top Bar (56px, safe-area aware on notched phones) */}
         <header
-          className="h-14 border-b px-4 md:px-8 flex items-center justify-between sticky top-0 z-30"
+          className="h-14 pt-safe border-b px-3 sm:px-6 md:px-8 flex items-center justify-between gap-2 sticky top-0 z-30 backdrop-blur-md"
           style={{
             backgroundColor: 'var(--bg-page)',
             borderColor: 'var(--border-hairline)',
           }}
         >
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               onClick={() => setMobileNavOpen(true)}
-              className="lg:hidden h-8 w-8 rounded-[8px] border flex items-center justify-center"
+              className="lg:hidden h-10 w-10 shrink-0 rounded-[10px] border flex items-center justify-center active:scale-[0.96] transition-transform duration-150"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 borderColor: 'var(--border-hairline)',
@@ -430,37 +450,42 @@ export function App() {
               }}
               aria-label="Open navigation"
             >
-              <Menu size={16} strokeWidth={1.5} />
+              <Menu size={18} strokeWidth={1.5} />
             </button>
-            <div className="flex items-center gap-2 text-[13px]">
-              <span className="font-mono text-[12px]" style={{ color: 'var(--accent)' }}>
+
+            <div className="flex items-center gap-2 text-[13px] min-w-0">
+              <span className="font-mono text-[11px] sm:text-[12px] shrink-0 px-1.5 py-0.5 rounded-[5px]" style={{ color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }}>
                 W{String(state.activeWeek).padStart(2, '0')}
               </span>
-              <span style={{ color: 'var(--text-muted)' }}>/</span>
-              <span style={{ color: 'var(--text-secondary)' }}>
+              <span className="lg:hidden font-medium text-[15px] truncate" style={{ color: 'var(--text-primary)' }}>
+                {SECTION_TITLES[section]}
+              </span>
+              <span className="hidden lg:inline" style={{ color: 'var(--text-muted)' }}>/</span>
+              <span className="hidden lg:inline truncate" style={{ color: 'var(--text-secondary)' }}>
                 Full-Stack Engineering &amp; Interview Command Center
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setSearchOpen(true)}
-              className="hidden sm:inline-flex items-center gap-2 h-8 px-3 rounded-[8px] border text-[12px] transition-colors ease-unslop duration-150 hover:bg-[var(--bg-raised)]"
+              className="h-10 w-10 sm:w-auto sm:h-9 sm:px-3 rounded-[10px] sm:rounded-[8px] border inline-flex items-center justify-center gap-2 text-[12px] transition-colors ease-unslop duration-150 hover:bg-[var(--bg-raised)] active:scale-[0.96]"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 borderColor: 'var(--border-hairline)',
                 color: 'var(--text-secondary)',
               }}
+              aria-label="Quick search"
             >
-              <Search size={14} strokeWidth={1.5} />
-              <span>Quick jump</span>
-              <kbd className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>⌘K</kbd>
+              <Search size={16} strokeWidth={1.5} />
+              <span className="hidden sm:inline">Quick jump</span>
+              <kbd className="hidden sm:inline font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>⌘K</kbd>
             </button>
 
             <button
               onClick={toggleTheme}
-              className="h-8 px-3 rounded-[8px] border inline-flex items-center gap-2 text-[12px] transition-colors ease-unslop duration-150 hover:bg-[var(--bg-raised)]"
+              className="h-10 w-10 sm:w-auto sm:h-9 sm:px-3 rounded-[10px] sm:rounded-[8px] border inline-flex items-center justify-center gap-2 text-[12px] transition-colors ease-unslop duration-150 hover:bg-[var(--bg-raised)] active:scale-[0.96]"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 borderColor: 'var(--border-hairline)',
@@ -470,21 +495,21 @@ export function App() {
             >
               {theme === 'dark' ? (
                 <>
-                  <Sun size={14} strokeWidth={1.5} style={{ color: 'var(--text-secondary)' }} />
-                  <span>Light</span>
+                  <Sun size={16} strokeWidth={1.5} style={{ color: 'var(--text-secondary)' }} />
+                  <span className="hidden sm:inline">Light</span>
                 </>
               ) : (
                 <>
-                  <Moon size={14} strokeWidth={1.5} style={{ color: 'var(--text-secondary)' }} />
-                  <span>Dark</span>
+                  <Moon size={16} strokeWidth={1.5} style={{ color: 'var(--text-secondary)' }} />
+                  <span className="hidden sm:inline">Dark</span>
                 </>
               )}
             </button>
           </div>
         </header>
 
-        {/* Main Content Area capped at 1440px */}
-        <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-8">
+        {/* Main Content Area capped at 1440px; extra bottom padding on mobile for bottom nav bar */}
+        <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 pt-5 pb-24 lg:py-8">
           {section === 'overview' && (
             <OverviewView
               activeWeek={state.activeWeek}
@@ -570,13 +595,57 @@ export function App() {
         </main>
 
         <footer
-          className="border-t px-6 md:px-8 py-4 text-[12px] flex flex-wrap items-center justify-between gap-2"
+          className="hidden lg:flex border-t px-6 md:px-8 py-4 text-[12px] flex-wrap items-center justify-between gap-2"
           style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
         >
           <span>Progress synced via Firebase Realtime Database</span>
           <span>Design system adapted from unslop by @heydamir (CC BY 4.0)</span>
         </footer>
       </div>
+
+      {/* Fixed Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile navigation"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t pb-safe"
+        style={{
+          backgroundColor: 'var(--bg-sidebar)',
+          borderColor: 'var(--border-hairline)',
+        }}
+      >
+        <div className="grid grid-cols-5 h-[60px] px-1">
+          {MOBILE_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isMore = tab.id === 'more';
+            const isSecondarySection =
+              section === 'capstone' ||
+              section === 'dsa' ||
+              section === 'design' ||
+              section === 'strategy' ||
+              section === 'people';
+            const active = isMore ? mobileNavOpen || isSecondarySection : section === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => {
+                  if (isMore) {
+                    setMobileNavOpen(true);
+                  } else {
+                    handleNavigate(tab.id as NavSection);
+                  }
+                }}
+                className="flex flex-col items-center justify-center gap-0.5 rounded-[10px] my-1 mx-0.5 active:scale-[0.94] transition-transform duration-150"
+                style={{
+                  color: active ? 'var(--accent)' : 'var(--text-muted)',
+                  backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
+                }}
+              >
+                <Icon size={18} strokeWidth={active ? 2 : 1.6} />
+                <span className="text-[10.5px] font-medium leading-none">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
       <CommandSearchModal
         open={searchOpen}

@@ -35,22 +35,22 @@ export function AIView({
     selectedWeek === 'all' ? AI_WEEKS : AI_WEEKS.filter((w) => w.week === selectedWeek);
 
   return (
-    <div className="space-y-6 animate-enter">
+    <div className="space-y-5 sm:space-y-6 animate-enter">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
           <h1
-            className="text-[28px] font-medium tracking-[-0.02em]"
+            className="text-[22px] sm:text-[28px] font-medium tracking-[-0.02em] text-balance"
             style={{ color: 'var(--text-primary)', lineHeight: 1.15 }}
           >
             AI Engineering + MCP Roadmap
           </h1>
-          <p className="text-[14px] mt-1.5" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-[13px] sm:text-[14px] mt-1.5" style={{ color: 'var(--text-secondary)' }}>
             60 Days · 1 Hour / Day · Topics and subtopics
           </p>
         </div>
 
-        <div className="flex items-center gap-2 font-mono text-[12px] tabular-nums">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] tabular-nums">
           <span
             className="h-8 px-3 rounded-[8px] border inline-flex items-center gap-2"
             style={{
@@ -88,7 +88,7 @@ export function AIView({
         aria-valuemax={100}
       >
         <div
-          className="h-full rounded-full transition-colors ease-unslop duration-150"
+          className="h-full rounded-full transition-[width,background-color] ease-unslop duration-150"
           style={{
             width: `${progressPct}%`,
             backgroundColor: completedCount === totalDays ? 'var(--positive)' : 'var(--accent)',
@@ -97,10 +97,10 @@ export function AIView({
       </div>
 
       {/* Week Filter Pills */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-nowrap overflow-x-auto touch-pan-x [-webkit-overflow-scrolling:touch] pb-1.5 -mx-1 px-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:pb-0 md:mx-0 md:px-0 items-center gap-1.5">
         <button
           onClick={() => setSelectedWeek('all')}
-          className="h-9 px-3 rounded-[8px] border text-[12px] font-medium transition-colors ease-unslop duration-150"
+          className="shrink-0 snap-start min-h-[40px] md:min-h-0 md:h-9 px-3 rounded-[8px] border text-[12px] font-medium transition-[background-color,border-color,color,transform] ease-unslop duration-150 active:scale-[0.98]"
           style={{
             backgroundColor: selectedWeek === 'all' ? 'var(--bg-raised)' : 'var(--bg-card)',
             borderColor: selectedWeek === 'all' ? 'var(--accent)' : 'var(--border-hairline)',
@@ -119,7 +119,7 @@ export function AIView({
             <button
               key={w.code}
               onClick={() => setSelectedWeek(w.week)}
-              className="h-9 px-3 rounded-[8px] border font-mono text-[12px] tabular-nums inline-flex items-center gap-2 transition-colors ease-unslop duration-150"
+              className="shrink-0 snap-start min-h-[40px] md:min-h-0 md:h-9 px-3 rounded-[8px] border font-mono text-[12px] tabular-nums inline-flex items-center gap-2 transition-[background-color,border-color,color,transform] ease-unslop duration-150 active:scale-[0.98]"
               style={{
                 backgroundColor: active ? 'var(--bg-raised)' : 'var(--bg-card)',
                 borderColor: active ? 'var(--accent)' : 'var(--border-hairline)',
@@ -141,13 +141,13 @@ export function AIView({
       </div>
 
       {/* Week Topic Tables */}
-      <div className="space-y-6">
+      <div className="space-y-5 sm:space-y-6">
         {visibleWeeks.map((week) => {
           const weekDone = week.days.filter((d) => completedAiDays[d.id]).length;
           return (
             <div
               key={week.code}
-              className="rounded-[16px] border overflow-hidden"
+              className="rounded-[14px] sm:rounded-[16px] border overflow-hidden"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 borderColor: 'var(--border-hairline)',
@@ -155,10 +155,10 @@ export function AIView({
               }}
             >
               <div
-                className="px-5 py-4 border-b flex flex-wrap items-center justify-between gap-2"
+                className="px-4 sm:px-5 py-3.5 sm:py-4 border-b flex flex-wrap items-center justify-between gap-2"
                 style={{ borderColor: 'var(--border-hairline)' }}
               >
-                <div className="flex flex-wrap items-baseline gap-2.5">
+                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                   <span className="font-mono text-[12px]" style={{ color: 'var(--accent)' }}>
                     Week {week.week}
                   </span>
@@ -169,21 +169,21 @@ export function AIView({
                     Days {week.startDay}–{week.endDay}
                   </span>
                 </div>
-                <span className="font-mono text-[12px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                <span className="font-mono text-[12px] tabular-nums shrink-0" style={{ color: 'var(--text-secondary)' }}>
                   {weekDone} / {week.days.length} done
                 </span>
               </div>
 
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto touch-pan-x [-webkit-overflow-scrolling:touch]">
+                <table className="w-full min-w-[580px] text-left border-collapse">
                   <thead>
                     <tr
                       className="border-b text-[12px]"
                       style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
                     >
-                      <th className="py-2.5 pl-5 pr-3 font-medium w-[92px]">Day</th>
-                      <th className="py-2.5 px-3 font-medium w-[220px]">Topic</th>
-                      <th className="py-2.5 pl-3 pr-5 font-medium">Subtopics</th>
+                      <th className="py-2.5 pl-4 sm:pl-5 pr-3 font-medium w-[88px] sm:w-[92px]">Day</th>
+                      <th className="py-2.5 px-3 font-medium w-[190px] sm:w-[220px]">Topic</th>
+                      <th className="py-2.5 pl-3 pr-4 sm:pr-5 font-medium">Subtopics</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y" style={{ borderColor: 'var(--border-hairline)' }}>
@@ -197,17 +197,17 @@ export function AIView({
                             opacity: done ? 0.7 : 1,
                           }}
                         >
-                          <td className="py-3 pl-5 pr-3 align-top whitespace-nowrap">
+                          <td className="py-3 pl-4 sm:pl-5 pr-3 align-top whitespace-nowrap">
                             <button
                               onClick={() => {
                                 onSelectDay(day.day);
                                 onToggleAiDay(day.id);
                               }}
-                              className="inline-flex items-center gap-2.5 text-left"
+                              className="min-h-[40px] md:min-h-0 pr-2 inline-flex items-center gap-2.5 text-left transition-transform ease-unslop duration-150 active:scale-[0.96]"
                               aria-label={`Mark Day ${day.day} complete`}
                             >
                               <span
-                                className="w-4 h-4 rounded-[5px] border flex items-center justify-center shrink-0 transition-colors ease-unslop duration-150"
+                                className="w-4 h-4 rounded-[5px] border flex items-center justify-center shrink-0 transition-[background-color,border-color] ease-unslop duration-150"
                                 style={{
                                   backgroundColor: done ? 'var(--positive)' : 'transparent',
                                   borderColor: done ? 'var(--positive)' : 'var(--border-strong)',
@@ -237,7 +237,7 @@ export function AIView({
                             </span>
                           </td>
 
-                          <td className="py-3 pl-3 pr-5 align-top">
+                          <td className="py-3 pl-3 pr-4 sm:pr-5 align-top">
                             <div className="flex flex-wrap gap-1.5">
                               {day.subtopics.map((sub, idx) => {
                                 const taskId = `${day.id}-s${idx}`;
@@ -246,7 +246,7 @@ export function AIView({
                                   <button
                                     key={taskId}
                                     onClick={() => onToggleAiTask(taskId)}
-                                    className="px-2.5 py-1 rounded-[6px] border text-[12px] inline-flex items-center gap-1.5 transition-colors ease-unslop duration-150 hover:bg-[var(--bg-raised)]"
+                                    className="min-h-[36px] md:min-h-0 px-2.5 py-1.5 md:py-1 rounded-[6px] border text-[12px] inline-flex items-center gap-1.5 transition-[background-color,border-color,color,transform] ease-unslop duration-150 hover:bg-[var(--bg-raised)] active:scale-[0.97]"
                                     style={{
                                       backgroundColor: checked ? 'var(--positive-soft)' : 'var(--bg-page)',
                                       borderColor: checked ? 'var(--positive)' : 'var(--border-hairline)',
@@ -273,7 +273,7 @@ export function AIView({
 
       {/* Bonus Production AI & Interview Topics (Days 61–84) */}
       <div
-        className="rounded-[16px] border overflow-hidden"
+        className="rounded-[14px] sm:rounded-[16px] border overflow-hidden"
         style={{
           backgroundColor: 'var(--bg-card)',
           borderColor: 'var(--border-hairline)',
@@ -281,10 +281,10 @@ export function AIView({
         }}
       >
         <div
-          className="px-5 py-4 border-b flex flex-wrap items-center justify-between gap-2"
+          className="px-4 sm:px-5 py-3.5 sm:py-4 border-b flex flex-wrap items-center justify-between gap-2"
           style={{ borderColor: 'var(--border-hairline)' }}
         >
-          <div className="flex flex-wrap items-baseline gap-2.5">
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
             <span className="font-mono text-[12px]" style={{ color: 'var(--accent)' }}>
               Bonus
             </span>
@@ -295,21 +295,21 @@ export function AIView({
               Days 61–84 (Weeks 9–12)
             </span>
           </div>
-          <span className="font-mono text-[12px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+          <span className="font-mono text-[12px] tabular-nums shrink-0" style={{ color: 'var(--text-muted)' }}>
             Synced with 12-week schedule
           </span>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+        <div className="overflow-x-auto touch-pan-x [-webkit-overflow-scrolling:touch]">
+          <table className="w-full min-w-[580px] text-left border-collapse">
             <thead>
               <tr
                 className="border-b text-[12px]"
                 style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
               >
-                <th className="py-2.5 pl-5 pr-3 font-medium w-[92px]">Day</th>
-                <th className="py-2.5 px-3 font-medium w-[220px]">Topic</th>
-                <th className="py-2.5 pl-3 pr-5 font-medium">Subtopics</th>
+                <th className="py-2.5 pl-4 sm:pl-5 pr-3 font-medium w-[88px] sm:w-[92px]">Day</th>
+                <th className="py-2.5 px-3 font-medium w-[190px] sm:w-[220px]">Topic</th>
+                <th className="py-2.5 pl-3 pr-4 sm:pr-5 font-medium">Subtopics</th>
               </tr>
             </thead>
             <tbody className="divide-y" style={{ borderColor: 'var(--border-hairline)' }}>
@@ -324,14 +324,14 @@ export function AIView({
                       opacity: done ? 0.7 : 1,
                     }}
                   >
-                    <td className="py-3 pl-5 pr-3 align-top whitespace-nowrap">
+                    <td className="py-3 pl-4 sm:pl-5 pr-3 align-top whitespace-nowrap">
                       <button
                         onClick={() => onToggleAiDay(dayId)}
-                        className="inline-flex items-center gap-2.5 text-left"
+                        className="min-h-[40px] md:min-h-0 pr-2 inline-flex items-center gap-2.5 text-left transition-transform ease-unslop duration-150 active:scale-[0.96]"
                         aria-label={`Mark Day ${item.day} complete`}
                       >
                         <span
-                          className="w-4 h-4 rounded-[5px] border flex items-center justify-center shrink-0 transition-colors ease-unslop duration-150"
+                          className="w-4 h-4 rounded-[5px] border flex items-center justify-center shrink-0 transition-[background-color,border-color] ease-unslop duration-150"
                           style={{
                             backgroundColor: done ? 'var(--positive)' : 'transparent',
                             borderColor: done ? 'var(--positive)' : 'var(--border-strong)',
@@ -359,7 +359,7 @@ export function AIView({
                         {item.title}
                       </span>
                     </td>
-                    <td className="py-3 pl-3 pr-5 align-top">
+                    <td className="py-3 pl-3 pr-4 sm:pr-5 align-top">
                       <div className="flex flex-wrap gap-1.5">
                         {item.subtopics.map((sub, idx) => {
                           const taskId = `${dayId}-s${idx}`;
@@ -368,7 +368,7 @@ export function AIView({
                             <button
                               key={taskId}
                               onClick={() => onToggleAiTask(taskId)}
-                              className="px-2.5 py-1 rounded-[6px] border text-[12px] inline-flex items-center gap-1.5 transition-colors ease-unslop duration-150 hover:bg-[var(--bg-raised)]"
+                              className="min-h-[36px] md:min-h-0 px-2.5 py-1.5 md:py-1 rounded-[6px] border text-[12px] inline-flex items-center gap-1.5 transition-[background-color,border-color,color,transform] ease-unslop duration-150 hover:bg-[var(--bg-raised)] active:scale-[0.97]"
                               style={{
                                 backgroundColor: checked ? 'var(--positive-soft)' : 'var(--bg-page)',
                                 borderColor: checked ? 'var(--positive)' : 'var(--border-hairline)',
@@ -392,7 +392,7 @@ export function AIView({
 
       {/* Final Skill Checklist */}
       <div
-        className="rounded-[16px] p-5 border space-y-4"
+        className="rounded-[14px] sm:rounded-[16px] p-4 sm:p-5 border space-y-4"
         style={{
           backgroundColor: 'var(--bg-card)',
           borderColor: 'var(--border-hairline)',
@@ -416,7 +416,7 @@ export function AIView({
               <button
                 key={id}
                 onClick={() => onToggleAiTask(id)}
-                className="px-3 py-2 rounded-[8px] border flex items-center gap-2.5 text-left text-[13px] transition-colors ease-unslop duration-150 hover:bg-[var(--bg-raised)]"
+                className="min-h-[44px] md:min-h-0 px-3 py-2.5 md:py-2 rounded-[8px] border flex items-center gap-2.5 text-left text-[13px] transition-[background-color,border-color,color,transform] ease-unslop duration-150 hover:bg-[var(--bg-raised)] active:scale-[0.98]"
                 style={{
                   backgroundColor: checked ? 'var(--positive-soft)' : 'var(--bg-page)',
                   borderColor: checked ? 'var(--positive)' : 'var(--border-hairline)',
@@ -424,7 +424,7 @@ export function AIView({
                 }}
               >
                 <span
-                  className="w-4 h-4 rounded-[5px] border flex items-center justify-center shrink-0"
+                  className="w-4 h-4 rounded-[5px] border flex items-center justify-center shrink-0 transition-[background-color,border-color] ease-unslop duration-150"
                   style={{
                     backgroundColor: checked ? 'var(--positive)' : 'transparent',
                     borderColor: checked ? 'var(--positive)' : 'var(--border-strong)',
@@ -439,7 +439,7 @@ export function AIView({
           })}
         </div>
 
-        <div className="pt-3 border-t text-[13px]" style={{ borderColor: 'var(--border-hairline)' }}>
+        <div className="pt-3 border-t text-[13px] leading-relaxed" style={{ borderColor: 'var(--border-hairline)' }}>
           <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
             Target:{' '}
           </span>

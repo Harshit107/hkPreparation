@@ -22,23 +22,23 @@ export function AllocationChart({
 
   return (
     <div
-      className="rounded-[16px] p-5 border"
+      className="rounded-[14px] sm:rounded-[16px] p-4 sm:p-5 border"
       style={{
         backgroundColor: 'var(--bg-card)',
         borderColor: 'var(--border-hairline)',
         boxShadow: 'var(--shadow-card)',
       }}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline justify-between gap-2.5 sm:gap-3 mb-4">
         <div>
           <h2 className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
             Weekly 35-hour effort distribution
           </h2>
-          <p className="text-[13px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-[12px] sm:text-[13px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
             Select any week bar to inspect its daily schedule and deliverables
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-4 text-[12px]" style={{ color: 'var(--text-secondary)' }}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:gap-4 text-[11px] sm:text-[12px]" style={{ color: 'var(--text-secondary)' }}>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-[3px]" style={{ backgroundColor: 'var(--accent)' }} />
             Selected week
@@ -54,10 +54,10 @@ export function AllocationChart({
         </div>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto touch-pan-x [-webkit-overflow-scrolling:touch] -mx-1 px-1 pb-1">
         <svg
           viewBox={`0 0 ${totalWidth} ${chartHeight + 48}`}
-          className="w-full min-w-[620px] h-[270px] select-none"
+          className="w-full min-w-[600px] sm:min-w-[620px] h-[250px] sm:h-[270px] select-none"
           role="img"
           aria-label="12-week 35-hour distribution chart"
         >
@@ -107,7 +107,7 @@ export function AllocationChart({
               <g
                 key={w.code}
                 onClick={() => onSelectWeek(w.week)}
-                className="cursor-pointer"
+                className="cursor-pointer transition-opacity ease-unslop duration-150 hover:opacity-90 active:opacity-75"
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {

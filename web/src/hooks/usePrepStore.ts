@@ -10,6 +10,7 @@ export interface WeeklyGateScore {
 
 interface PrepState {
   activeWeek: number;
+  activeAiDay: number;
   dsaStatus: Record<string, DsaStatus>;
   dsaNotes: Record<string, string>;
   completedDays: Record<string, boolean>;
@@ -17,6 +18,8 @@ interface PrepState {
   completedLld: Record<string, boolean>;
   completedHld: Record<string, boolean>;
   completedMc: Record<string, boolean>;
+  completedAiDays: Record<string, boolean>;
+  completedAiTasks: Record<string, boolean>;
   weeklyScores: Record<number, WeeklyGateScore>;
 }
 
@@ -25,6 +28,7 @@ const THEME_KEY = 'prep-theme';
 
 const DEFAULT_STATE: PrepState = {
   activeWeek: 1,
+  activeAiDay: 1,
   dsaStatus: {},
   dsaNotes: {},
   completedDays: {},
@@ -32,6 +36,8 @@ const DEFAULT_STATE: PrepState = {
   completedLld: {},
   completedHld: {},
   completedMc: {},
+  completedAiDays: {},
+  completedAiTasks: {},
   weeklyScores: {},
 };
 
@@ -78,6 +84,7 @@ export function usePrepStore() {
 
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   const setActiveWeek = (week: number) => setState((prev) => ({ ...prev, activeWeek: week }));
+  const setActiveAiDay = (day: number) => setState((prev) => ({ ...prev, activeAiDay: day }));
 
   const cycleDsaStatus = (id: string) =>
     setState((prev) => {
@@ -104,6 +111,12 @@ export function usePrepStore() {
   const toggleMc = (id: string) =>
     setState((prev) => ({ ...prev, completedMc: { ...prev.completedMc, [id]: !prev.completedMc[id] } }));
 
+  const toggleAiDay = (dayId: string) =>
+    setState((prev) => ({ ...prev, completedAiDays: { ...prev.completedAiDays, [dayId]: !prev.completedAiDays[dayId] } }));
+
+  const toggleAiTask = (taskId: string) =>
+    setState((prev) => ({ ...prev, completedAiTasks: { ...prev.completedAiTasks, [taskId]: !prev.completedAiTasks[taskId] } }));
+
   const setWeeklyScore = (week: number, score: WeeklyGateScore) =>
     setState((prev) => ({ ...prev, weeklyScores: { ...prev.weeklyScores, [week]: score } }));
 
@@ -114,6 +127,7 @@ export function usePrepStore() {
     toggleTheme,
     state,
     setActiveWeek,
+    setActiveAiDay,
     cycleDsaStatus,
     setDsaNote,
     toggleDay,
@@ -121,6 +135,8 @@ export function usePrepStore() {
     toggleLld,
     toggleHld,
     toggleMc,
+    toggleAiDay,
+    toggleAiTask,
     setWeeklyScore,
     resetProgress,
   };

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  Brain,
   CalendarDays,
   Code2,
   Compass,
@@ -15,6 +16,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { AIView } from './components/AIView';
 import { CapstoneView } from './components/CapstoneView';
 import { CommandSearchModal } from './components/CommandSearchModal';
 import { DesignView } from './components/DesignView';
@@ -23,6 +25,7 @@ import { OverviewView } from './components/OverviewView';
 import { PeopleView } from './components/PeopleView';
 import { RoadmapView } from './components/RoadmapView';
 import { StrategyView } from './components/StrategyView';
+import { ALL_AI_DAYS } from './data/aiEngineeringData';
 import { DSA_PROBLEMS } from './data/dsaPlaybookData';
 import type { NavSection } from './data/types';
 import { useAuth } from './hooks/useAuth';
@@ -32,6 +35,7 @@ const NAV_PRIMARY: { id: NavSection; label: string; icon: typeof LayoutDashboard
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'roadmap', label: '12-week roadmap', icon: CalendarDays },
   { id: 'capstone', label: 'VaultFlow capstone', icon: Layers },
+  { id: 'ai', label: 'AI Engineering + MCP', icon: Brain },
 ];
 
 const NAV_PRACTICE: { id: NavSection; label: string; icon: typeof Code2 }[] = [
@@ -48,6 +52,7 @@ export function App() {
     toggleTheme,
     state,
     setActiveWeek,
+    setActiveAiDay,
     cycleDsaStatus,
     setDsaNote,
     toggleDay,
@@ -55,6 +60,8 @@ export function App() {
     toggleLld,
     toggleHld,
     toggleMc,
+    toggleAiDay,
+    toggleAiTask,
     setWeeklyScore,
     resetProgress,
   } = usePrepStore();
@@ -84,6 +91,7 @@ export function App() {
 
   const solvedCount = DSA_PROBLEMS.filter((p) => state.dsaStatus[p.id] === 'solved').length;
   const milestonesDone = Object.values(state.completedMilestones).filter(Boolean).length;
+  const aiDaysDone = ALL_AI_DAYS.filter((d) => state.completedAiDays[d.id]).length;
 
   const renderSidebarContent = () => (
     <div className="flex flex-col h-full p-4">
@@ -178,6 +186,11 @@ export function App() {
                   {milestonesDone}/12
                 </span>
               )}
+              {item.id === 'ai' && (
+                <span className="font-mono text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {aiDaysDone}/{ALL_AI_DAYS.length}
+                </span>
+              )}
             </button>
           );
         })}
@@ -234,7 +247,7 @@ export function App() {
           </div>
           <div className="flex items-center justify-between text-[12px] mt-1">
             <span style={{ color: 'var(--text-muted)' }}>Weekly pace</span>
-            <span className="font-mono tabular-nums" style={{ color: 'var(--text-muted)' }}>35 hrs/wk</span>
+            <span className="font-mono tabular-nums" style={{ color: 'var(--text-muted)' }}>35h + 7h AI</span>
           </div>
         </div>
 
@@ -399,6 +412,7 @@ export function App() {
               completedLld={state.completedLld}
               completedHld={state.completedHld}
               completedMc={state.completedMc}
+              completedAiDays={state.completedAiDays}
               onSelectWeek={setActiveWeek}
               onNavigate={handleNavigate}
             />
@@ -453,6 +467,17 @@ export function App() {
           )}
 
           {section === 'people' && <PeopleView />}
+
+          {section === 'ai' && (
+            <AIView
+              activeDay={state.activeAiDay}
+              onSelectDay={setActiveAiDay}
+              completedAiDays={state.completedAiDays}
+              onToggleAiDay={toggleAiDay}
+              completedAiTasks={state.completedAiTasks}
+              onToggleAiTask={toggleAiTask}
+            />
+          )}
         </main>
 
         <footer

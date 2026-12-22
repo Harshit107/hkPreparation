@@ -76,6 +76,7 @@ export const WEEKLY_TIMETABLE: TimetableRow[] = [
   { slot: 'Mon – Fri · Block 1', duration: '1.5h / day', focus: 'DSA & Problem Solving', details: '15m pattern review, 50m timed coding without hints, 25m complexity analysis.', kind: 'weekday' },
   { slot: 'Mon – Fri · Block 2', duration: '1.0h / day', focus: 'Core Engineering Internals', details: 'Official docs and specs: V8, React Fiber, libuv phases, Postgres MVCC.', kind: 'weekday' },
   { slot: 'Mon – Fri · Block 3', duration: '1.5h / day', focus: 'VaultFlow Build & Drills', details: 'Implementing weekly VaultFlow slices and targeted JS/TS/React/Node exercises.', kind: 'weekday' },
+  { slot: 'Daily · Extra Block', duration: '1.0h / day', focus: 'AI Engineering + MCP', details: '15m concepts & architecture, 30m TS hands-on coding, 10m assignment, 5m revision (60-day track).', kind: 'weekday' },
   { slot: 'Saturday · Block 1', duration: '2.5h', focus: 'LLD / HLD Design Workshop', details: 'UML + TypeScript LLD implementation or 45-min HLD architecture + capacity math.', kind: 'weekend' },
   { slot: 'Saturday · Block 2', duration: '4.0h', focus: 'Heavy Capstone Sprint', details: 'Queues, WebSockets, integration suites, multi-stage Docker, and AWS infra.', kind: 'weekend' },
   { slot: 'Saturday · Block 3', duration: '1.0h', focus: 'Engineering Deep Reading', details: 'Stripe, Uber, Discord, Cloudflare, React, and AWS Builders’ Library posts.', kind: 'weekend' },
@@ -94,4 +95,5 @@ export const SKILL_MATRIX: SkillRow[] = [
   { id: 'dsa', domain: 'DSA & Problem Solving', skills: 'Arrays, Sliding Window, Stacks, Trees, Heaps, Graphs, Backtracking, 1D/2D DP', current: 'L1–L2', target: 'L3+', verification: '95 curated problems; solve 2 unseen Mediums consistently in 45m' },
   { id: 'cloud', domain: 'Cloud & Production', skills: 'Multi-stage Docker, Compose, GitHub Actions, AWS (EC2/RDS/S3/SQS), CloudWatch, K8s basics', current: 'L1', target: 'L3', verification: 'Live HTTPS AWS deployment with CI/CD and k6 latency benchmarks' },
   { id: 'swe', domain: 'SWE Fundamentals', skills: 'Git hygiene, Testcontainers, Playwright, OWASP Top 10, code reviews, ADRs', current: 'L2', target: 'L4', verification: '>80% critical-path test coverage and documented ADRs on VaultFlow' },
+  { id: 'ai-mcp', domain: 'AI Engineering & MCP', skills: 'LLMs, tokens, embeddings, pgvector, RAG, tool calling, LangGraph, MCP servers/clients, BullMQ', current: 'L1', target: 'L3', verification: 'AI Knowledge Assistant (RAG) + Autonomous AI Agent with custom MCP server' },
 ];

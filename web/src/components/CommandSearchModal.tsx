@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
+import { ALL_AI_DAYS } from '../data/aiEngineeringData';
 import { ARCH_NODES, HLD_PROBLEMS, LLD_PROBLEMS } from '../data/designCapstoneData';
 import { DSA_PROBLEMS } from '../data/dsaPlaybookData';
 import type { NavSection } from '../data/types';
@@ -66,7 +67,13 @@ export function CommandSearchModal({
       meta: `Architecture · ${n.layer}`,
       section: 'capstone',
     }));
-    return [...weekItems, ...archItems, ...lldItems, ...hldItems, ...dsaItems];
+    const aiItems: SearchItem[] = ALL_AI_DAYS.map((d) => ({
+      id: d.id,
+      label: `AI Day ${d.day}: ${d.title}`,
+      meta: `AI + MCP · ${d.weekCode} · ${d.subtopics.join(', ')}`,
+      section: 'ai',
+    }));
+    return [...weekItems, ...aiItems, ...archItems, ...lldItems, ...hldItems, ...dsaItems];
   }, []);
 
   const filtered = useMemo(() => {

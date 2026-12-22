@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { ALL_AI_DAYS } from '../data/aiEngineeringData';
 import { DSA_PROBLEMS } from '../data/dsaPlaybookData';
 import { PHASE_DEFINITIONS, SKILL_GAPS, SKILL_MATRIX, WEEKLY_TIMETABLE } from '../data/overviewData';
 import type { DsaStatus, NavSection } from '../data/types';
@@ -13,6 +14,7 @@ interface OverviewViewProps {
   completedLld: Record<string, boolean>;
   completedHld: Record<string, boolean>;
   completedMc: Record<string, boolean>;
+  completedAiDays: Record<string, boolean>;
   onSelectWeek: (week: number) => void;
   onNavigate: (section: NavSection, week?: number) => void;
 }
@@ -25,11 +27,13 @@ export function OverviewView({
   completedLld,
   completedHld,
   completedMc,
+  completedAiDays,
   onSelectWeek,
   onNavigate,
 }: OverviewViewProps) {
   const solvedCount = DSA_PROBLEMS.filter((p) => dsaStatus[p.id] === 'solved').length;
   const milestonesDone = Object.values(completedMilestones).filter(Boolean).length;
+  const aiDaysDone = ALL_AI_DAYS.filter((d) => completedAiDays[d.id]).length;
   const designDone =
     Object.values(completedLld).filter(Boolean).length +
     Object.values(completedHld).filter(Boolean).length +
@@ -120,6 +124,42 @@ export function OverviewView({
           </button>
         ))}
       </div>
+
+      {/* Extra +1h/day AI Engineering Track Banner */}
+      <button
+        onClick={() => onNavigate('ai')}
+        className="w-full text-left rounded-[12px] px-5 py-4 border flex flex-wrap items-center justify-between gap-4 transition-colors ease-unslop duration-150 hover:bg-[var(--bg-raised)]"
+        style={{
+          backgroundColor: 'var(--bg-card)',
+          borderColor: 'var(--border-hairline)',
+          boxShadow: 'var(--shadow-card)',
+        }}
+      >
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 text-[12px] font-mono">
+            <span style={{ color: 'var(--accent)' }}>+1 hour / day</span>
+            <span style={{ color: 'var(--text-muted)' }}>·</span>
+            <span style={{ color: 'var(--text-secondary)' }}>60-day track</span>
+          </div>
+          <div className="text-[15px] font-medium mt-1" style={{ color: 'var(--text-primary)' }}>
+            AI Engineering + MCP Roadmap
+          </div>
+          <p className="text-[13px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+            LLMs, embeddings, pgvector, RAG, agents, LangGraph, MCP servers, AI coding tools &amp; 2 production projects
+          </p>
+        </div>
+        <div className="flex items-center gap-4 shrink-0">
+          <div className="text-right">
+            <div className="text-[20px] font-medium tabular-nums leading-none" style={{ color: 'var(--text-primary)' }}>
+              {aiDaysDone} / {ALL_AI_DAYS.length}
+            </div>
+            <div className="text-[11px] font-mono mt-1" style={{ color: 'var(--text-muted)' }}>
+              days completed
+            </div>
+          </div>
+          <ArrowRight size={16} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
+        </div>
+      </button>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <div className="lg:col-span-2">
@@ -220,10 +260,10 @@ export function OverviewView({
         <div className="px-5 py-4 border-b flex flex-wrap items-baseline justify-between gap-2" style={{ borderColor: 'var(--border-hairline)' }}>
           <div>
             <h2 className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
-              Standard 35-hour weekly timetable
+              Standard 35h + 7h AI weekly timetable
             </h2>
             <p className="text-[13px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
-              20h weekdays (4h/day) + 15h weekends (7.5h/day) · Hard analytical work first
+              20h weekdays + 15h weekends core prep · +1h/day AI Engineering &amp; MCP (60-day track)
             </p>
           </div>
           <div className="font-mono text-[12px]" style={{ color: 'var(--text-secondary)' }}>

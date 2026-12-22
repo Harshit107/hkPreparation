@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, ChevronDown, ChevronRight, Code2, Cpu, ShieldCheck, Target } from 'lucide-react';
+import { getAiBlockForRoadmapDay } from '../data/aiEngineeringData';
 import { DSA_PROBLEMS } from '../data/dsaPlaybookData';
 import type { DsaStatus } from '../data/types';
 import { WEEKS_DATA } from '../data/weeksData';
@@ -107,7 +108,7 @@ export function RoadmapView({
           </button>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-5 pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
           <div className="text-[12px]">
             <span style={{ color: 'var(--text-muted)' }}>Fundamentals </span>
             <span className="font-mono tabular-nums" style={{ color: 'var(--text-primary)' }}>{week.focusHours.fundamentals}h</span>
@@ -123,6 +124,10 @@ export function RoadmapView({
           <div className="text-[12px]">
             <span style={{ color: 'var(--text-muted)' }}>Assessment </span>
             <span className="font-mono tabular-nums" style={{ color: 'var(--text-primary)' }}>{week.focusHours.assessment}h</span>
+          </div>
+          <div className="text-[12px]">
+            <span style={{ color: 'var(--text-muted)' }}>AI + MCP </span>
+            <span className="font-mono tabular-nums" style={{ color: 'var(--accent)' }}>7h</span>
           </div>
         </div>
       </div>
@@ -194,10 +199,10 @@ export function RoadmapView({
         <div className="px-5 py-4 border-b flex items-center justify-between" style={{ borderColor: 'var(--border-hairline)' }}>
           <div>
             <h2 className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
-              Daily execution schedule (35 hours)
+              Daily execution schedule (42 hours)
             </h2>
             <p className="text-[13px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
-              Click any day row to log completion
+              35h core + 7h AI + MCP · Click any day row to log completion
             </p>
           </div>
           <span className="font-mono text-[12px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
@@ -206,8 +211,9 @@ export function RoadmapView({
         </div>
 
         <div className="divide-y" style={{ borderColor: 'var(--border-hairline)' }}>
-          {week.dailySchedule.map((day) => {
+          {week.dailySchedule.map((day, dIdx) => {
             const done = Boolean(completedDays[day.id]);
+            const aiBlock = getAiBlockForRoadmapDay(week.week, dIdx);
             return (
               <button
                 key={day.id}
@@ -215,7 +221,7 @@ export function RoadmapView({
                 className="w-full text-left px-5 py-3.5 flex flex-col md:flex-row md:items-center gap-3 transition-colors ease-unslop duration-150 hover:bg-[var(--bg-raised)]"
                 style={{ borderColor: 'var(--border-hairline)' }}
               >
-                <div className="flex items-center gap-3 md:w-[130px] shrink-0">
+                <div className="flex items-center gap-3 md:w-[116px] shrink-0">
                   <span
                     className="w-5 h-5 rounded-[6px] border flex items-center justify-center shrink-0"
                     style={{
@@ -230,11 +236,11 @@ export function RoadmapView({
                     {day.day}
                   </span>
                   <span className="font-mono text-[12px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                    {day.hours}h
+                    {day.hours + 1}h
                   </span>
                 </div>
 
-                <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div className="flex-1 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-2.5">
                   {day.blocks.map((block, bIdx) => (
                     <div
                       key={bIdx}
@@ -254,6 +260,27 @@ export function RoadmapView({
                       </div>
                     </div>
                   ))}
+                  <div
+                    className="rounded-[8px] px-3 py-2 border"
+                    style={{
+                      backgroundColor: 'var(--bg-page)',
+                      borderColor: 'var(--border-hairline)',
+                      opacity: done ? 0.65 : 1,
+                    }}
+                  >
+                    <div className="flex items-center justify-between text-[11px] font-mono mb-0.5">
+                      <span style={{ color: 'var(--accent)' }}>
+                        {aiBlock.isBonus ? `AI Bonus · D${aiBlock.day}` : `AI + MCP · D${aiBlock.day}`}
+                      </span>
+                      <span className="tabular-nums" style={{ color: 'var(--text-muted)' }}>1.0h</span>
+                    </div>
+                    <div className="text-[12px] font-medium leading-snug" style={{ color: 'var(--text-primary)' }}>
+                      {aiBlock.title}
+                    </div>
+                    <div className="text-[11px] leading-snug mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                      {aiBlock.subtopics.join(', ')}
+                    </div>
+                  </div>
                 </div>
               </button>
             );

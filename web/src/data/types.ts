@@ -5,7 +5,8 @@ export type NavSection =
   | 'dsa'
   | 'design'
   | 'strategy'
-  | 'people';
+  | 'people'
+  | 'ai';
 
 export type DsaDifficulty = 'Easy' | 'Medium' | 'Hard';
 export type DsaStatus = 'todo' | 'solved' | 'review';
@@ -143,4 +144,59 @@ export interface CalibrationRow {
 export interface ResourceGroup {
   domain: string;
   items: { title: string; url: string; note: string }[];
+}
+
+// AI Curriculum Types
+export type AIStatus = 'todo' | 'in-progress' | 'completed' | 'review';
+
+export type AIDayStatus = 'todo' | 'completed';
+
+export type AIWeekStatus = 'todo' | 'in-progress' | 'completed';
+
+export type AICategory =
+  | 'llm'
+  | 'embeddings'
+  | 'rag'
+  | 'agents'
+  | 'mcp'
+  | 'coding-tools'
+  | 'project'
+  | 'revision';
+
+export interface AILearningBlock {
+  label: string;
+  duration: string;
+  detail: string;
+}
+
+export interface AIDayPlan {
+  id: string;
+  day: number;
+  week: number;
+  weekCode: string;
+  title: string;
+  category: AICategory;
+  subtopics: string[];
+}
+
+export interface AIWeekPlan {
+  week: number;
+  code: string;
+  title: string;
+  category: AICategory;
+  days: AIDayPlan[];
+  startDay: number;
+  endDay: number;
+  totalDays: number;
+}
+
+export interface AIProjectSpec {
+  id: string;
+  name: string;
+  subtitle: string;
+  week: number;
+  days: string;
+  description: string;
+  features: string[];
+  deliverable: string;
 }

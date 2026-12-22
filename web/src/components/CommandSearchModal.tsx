@@ -3,13 +3,14 @@ import { ArrowRight, Search, X } from 'lucide-react';
 import { ALL_AI_DAYS } from '../data/aiEngineeringData';
 import { ARCH_NODES, HLD_PROBLEMS, LLD_PROBLEMS } from '../data/designCapstoneData';
 import { DSA_PROBLEMS } from '../data/dsaPlaybookData';
+import { ALL_JS_SUBTOPICS } from '../data/jsFundamentalsData';
 import type { NavSection } from '../data/types';
 import { WEEKS_DATA } from '../data/weeksData';
 
 interface CommandSearchModalProps {
   open: boolean;
   onClose: () => void;
-  onNavigate: (section: NavSection, week?: number) => void;
+  onNavigate: (section: NavSection, week?: number, jsSubtopicId?: string) => void;
 }
 
 interface SearchItem {
@@ -18,6 +19,7 @@ interface SearchItem {
   meta: string;
   section: NavSection;
   week?: number;
+  jsSubtopicId?: string;
 }
 
 export function CommandSearchModal({
@@ -73,7 +75,14 @@ export function CommandSearchModal({
       meta: `AI + MCP · ${d.weekCode} · ${d.subtopics.join(', ')}`,
       section: 'ai',
     }));
-    return [...weekItems, ...aiItems, ...archItems, ...lldItems, ...hldItems, ...dsaItems];
+    const jsItems: SearchItem[] = ALL_JS_SUBTOPICS.map(({ topic, subtopic }) => ({
+      id: subtopic.id,
+      label: `${subtopic.code} ${subtopic.title}`,
+      meta: `JS Fundamentals · ${topic.title}`,
+      section: 'js-fundamentals',
+      jsSubtopicId: subtopic.id,
+    }));
+    return [...weekItems, ...jsItems, ...aiItems, ...archItems, ...lldItems, ...hldItems, ...dsaItems];
   }, []);
 
   const filtered = useMemo(() => {
@@ -141,7 +150,7 @@ export function CommandSearchModal({
                 key={item.id}
                 onClick={() => {
                   setQuery('');
-                  onNavigate(item.section, item.week);
+                  onNavigate(item.section, item.week, item.jsSubtopicId);
                   onClose();
                 }}
                 className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[8px] text-left transition-colors ease-unslop duration-150 hover:bg-[var(--bg-raised)]"

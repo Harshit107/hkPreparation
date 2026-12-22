@@ -6,7 +6,8 @@ export type NavSection =
   | 'design'
   | 'strategy'
   | 'people'
-  | 'ai';
+  | 'ai'
+  | 'js-fundamentals';
 
 export type DsaDifficulty = 'Easy' | 'Medium' | 'Hard';
 export type DsaStatus = 'todo' | 'solved' | 'review';
@@ -199,4 +200,40 @@ export interface AIProjectSpec {
   description: string;
   features: string[];
   deliverable: string;
+}
+
+// JS Fundamentals Types
+export interface JsTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface JsSubtopic {
+  id: string;
+  code: string;
+  title: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  codeBlock?: {
+    label?: string;
+    language?: string;
+    content: string;
+  };
+  extraCodeBlocks?: {
+    label?: string;
+    language?: string;
+    content: string;
+  }[];
+  table?: JsTable;
+  answer?: string;
+  callout?: string;
+  checklist?: string[];
+}
+
+export interface JsTopic {
+  id: string;
+  number: number;
+  title: string;
+  summary: string;
+  subtopics: JsSubtopic[];
 }

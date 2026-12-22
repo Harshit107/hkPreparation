@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import {
+  BookOpen,
   Brain,
   CalendarDays,
+  ChevronDown,
+  ChevronRight,
   Code2,
   Compass,
   Layers,
@@ -21,12 +24,14 @@ import { CapstoneView } from './components/CapstoneView';
 import { CommandSearchModal } from './components/CommandSearchModal';
 import { DesignView } from './components/DesignView';
 import { DsaView } from './components/DsaView';
+import { JsFundamentalsView } from './components/JsFundamentalsView';
 import { OverviewView } from './components/OverviewView';
 import { PeopleView } from './components/PeopleView';
 import { RoadmapView } from './components/RoadmapView';
 import { StrategyView } from './components/StrategyView';
 import { ALL_AI_DAYS } from './data/aiEngineeringData';
 import { DSA_PROBLEMS } from './data/dsaPlaybookData';
+import { ALL_JS_SUBTOPICS, JS_TOPICS } from './data/jsFundamentalsData';
 import type { NavSection } from './data/types';
 import { useAuth } from './hooks/useAuth';
 import { usePrepStore } from './hooks/usePrepStore';
@@ -70,6 +75,10 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [jsNavExpanded, setJsNavExpanded] = useState(false);
+  const [selectedJsSubtopic, setSelectedJsSubtopic] = useState<string>(
+    ALL_JS_SUBTOPICS[0]?.subtopic.id ?? 'js-0-1'
+  );
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -82,9 +91,15 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const handleNavigate = (nextSection: NavSection, week?: number) => {
+  const handleNavigate = (nextSection: NavSection, week?: number, jsSubtopicId?: string) => {
     setSection(nextSection);
     if (week) setActiveWeek(week);
+    if (jsSubtopicId) {
+      setSelectedJsSubtopic(jsSubtopicId);
+      setJsNavExpanded(true);
+    } else if (nextSection === 'js-fundamentals') {
+      setJsNavExpanded(true);
+    }
     setMobileNavOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -194,6 +209,73 @@ export function App() {
             </button>
           );
         })}
+
+        {/* Sub-navigation: JS Fundamentals */}
+        <div>
+          <button
+            onClick={() => {
+              if (section === 'js-fundamentals') {
+                setJsNavExpanded((prev) => !prev);
+              } else {
+                handleNavigate('js-fundamentals');
+              }
+            }}
+            className="w-full h-9 px-2.5 rounded-[8px] flex items-center justify-between text-[14px] transition-colors ease-unslop duration-150"
+            style={{
+              backgroundColor: section === 'js-fundamentals' ? 'var(--bg-raised)' : 'transparent',
+              color: section === 'js-fundamentals' ? 'var(--text-primary)' : 'var(--text-secondary)',
+              boxShadow: section === 'js-fundamentals' ? 'var(--highlight-top)' : undefined,
+            }}
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              <span className="w-4 flex items-center justify-center shrink-0">
+                <BookOpen
+                  size={16}
+                  strokeWidth={1.5}
+                  style={{ color: section === 'js-fundamentals' ? 'var(--accent)' : 'var(--text-muted)' }}
+                />
+              </span>
+              <span className="truncate">JS Fundamentals</span>
+            </span>
+            <span className="inline-flex items-center gap-1 shrink-0">
+              <span className="font-mono text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                {JS_TOPICS.length}
+              </span>
+              {jsNavExpanded ? (
+                <ChevronDown size={13} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
+              ) : (
+                <ChevronRight size={13} strokeWidth={1.5} style={{ color: 'var(--text-muted)' }} />
+              )}
+            </span>
+          </button>
+
+          {jsNavExpanded && (
+            <div
+              className="mt-1 ml-4 pl-2.5 border-l space-y-0.5 max-h-[240px] overflow-y-auto"
+              style={{ borderColor: 'var(--border-hairline)' }}
+            >
+              {JS_TOPICS.map((topic) => {
+                const firstSub = topic.subtopics[0];
+                const isTopicActive =
+                  section === 'js-fundamentals' &&
+                  topic.subtopics.some((s) => s.id === selectedJsSubtopic);
+                return (
+                  <button
+                    key={topic.id}
+                    onClick={() => handleNavigate('js-fundamentals', undefined, firstSub?.id)}
+                    className="w-full px-2 py-1.5 rounded-[6px] flex items-center justify-between gap-2 text-left text-[12px] transition-colors ease-unslop duration-150 hover:bg-[var(--bg-raised)]"
+                    style={{
+                      backgroundColor: isTopicActive ? 'var(--accent-soft)' : 'transparent',
+                      color: isTopicActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    <span className="truncate">{topic.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </nav>
 
       {/* Navigation Group 2 */}
@@ -476,6 +558,13 @@ export function App() {
               onToggleAiDay={toggleAiDay}
               completedAiTasks={state.completedAiTasks}
               onToggleAiTask={toggleAiTask}
+            />
+          )}
+
+          {section === 'js-fundamentals' && (
+            <JsFundamentalsView
+              selectedSubtopicId={selectedJsSubtopic}
+              onSelectSubtopic={setSelectedJsSubtopic}
             />
           )}
         </main>
